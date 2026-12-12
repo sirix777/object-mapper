@@ -137,7 +137,7 @@ final class MappingExecutionIsolationTest extends ObjectMapperIntegrationTestCas
                     }
                 }
             };
-            if ('provider-get' === $kind && $rootProvider instanceof CallbackReleaseProvider) {
+            if ('provider-get' === $kind) {
                 $rootProvider->callback = $callback;
             } else {
                 $customMapper->callback = $callback;
@@ -147,7 +147,7 @@ final class MappingExecutionIsolationTest extends ObjectMapperIntegrationTestCas
             }), ObservedReleaseCollectionsDto::class);
             self::assertEquals([new ReleaseDto('restored')], $result->second);
             self::assertSame(1, $customMapper->invocations);
-            if ($rootProvider instanceof CallbackReleaseProvider && $cacheProvider instanceof CallbackReleaseProvider) {
+            if ('custom' !== $kind) {
                 self::assertSame(1, $rootProvider->lookups);
                 self::assertSame(0, $cacheProvider->lookups);
             }

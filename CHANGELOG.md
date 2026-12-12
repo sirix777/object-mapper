@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.1] - 2026-12-12
+
+### Changed
+
+- Development tooling only, no runtime changes: dropped Rector's `SetList::NAMING` and
+  `SetList::EARLY_RETURN` from `rector.php` (removed in Rector 2.9; the early-return
+  rules now ship in `CODE_QUALITY`), skipped `StringClassNameToClassConstantRector` for
+  `PhpMapperGenerator` because the generated code needs the leading backslash of its
+  fully qualified names, and removed test `instanceof` checks that PHPStan 2.4 reports
+  as always true.
+
 ## [0.11.0] - 2026-11-21
 
 ### Changed
