@@ -509,7 +509,7 @@ final class CustomMappingTest extends ObjectMapperIntegrationTestCase
                     }
                 }
             };
-            if ('provider-get' === $callbackKind && $provider instanceof CallbackReleaseProvider) {
+            if ('provider-get' === $callbackKind) {
                 $provider->callback = $callback;
             } else {
                 $customMapper->callback = $callback;
